@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopping and Errand List</title>
+<style>
+  :root { --bg:#f6f5f2; --card:#ffffff; --ink:#1f2328; --muted:#6b7280; --line:#e5e3dd; --accent:#2f6f4e; --warn:#b45309; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); line-height:1.4; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 60px; }
+  h1 { font-size: 1.7rem; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 20px; font-size: .95rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
+  .card h2 { font-size: 1.1rem; margin: 0 0 8px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .count { font-size: .8rem; color: var(--muted); font-weight: 500; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); }
+  li:first-child { border-top: none; }
+  input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
+  label { flex: 1; cursor: pointer; }
+  .done label { text-decoration: line-through; color: var(--muted); }
+  .unsure { font-size: .75rem; color: var(--warn); border: 1px solid var(--warn); border-radius: 999px; padding: 0 7px; margin-left: 6px; white-space: nowrap; }
+  a.link { font-size: .85rem; color: var(--accent); text-decoration: none; white-space: nowrap; }
+  a.link:hover { text-decoration: underline; }
+  .empty { color: var(--muted); font-size: .9rem; font-style: italic; padding: 4px 0; }
+  .added { border-left: 4px solid var(--accent); }
+  .tools { display:flex; justify-content:space-between; align-items:center; margin: 18px 0 0; gap:10px; flex-wrap:wrap; }
+  button { font: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; cursor: pointer; color: var(--ink); }
+  button:hover { border-color: var(--accent); }
+  .legend { font-size: .85rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Shopping and Errand List</h1>
+  <p class="sub">Tap a box to check it off. Progress is saved in this browser only.</p>
+
+  <section class="card" data-store="Lowe's">
+    <h2>1. Lowe's <span class="count"></span></h2>
+    <ul>
+      <li><input type="checkbox" id="lowes-1"><label for="lowes-1">Deep Fridgeezer (Midea 5 cu ft convertible chest freezer, white)</label><a class="link" href="https://www.lowes.com/pd/Midea-5-cu-ft-Convertible-Chest-Freezer-White/5014855537" target="_blank" rel="noopener">View</a></li>
+      <li><input type="checkbox" id="lowes-2"><label for="lowes-2">Poinsettia (1 qt, fresh Christmas potted)</label><a class="link" href="https://www.lowes.com/pd/1-Quart-Fresh-Christmas-Potted-Poinsettia/5016445003" target="_blank" rel="noopener">View</a></li>
+      <li><input type="checkbox" id="lowes-3"><label for="lowes-3">Totes (27 gal, black/yellow, snap lid)</label><a class="link" href="https://www.lowes.com/pd/COMMANDER-27-Gallon-108-Quart-Black-Yellow-Tote-with-Standard-Snap-Lid/3551290" target="_blank" rel="noopener">View</a></li>
+    </ul>
+  </section>
+
+  <section class="card" data-store="Staples">
+    <h2>2. Staples <span class="count"></span></h2>
+    <ul>
+      <li><input type="checkbox" id="staples-1"><label for="staples-1">Chair</label></li>
+    </ul>
+  </section>
+
+  <section class="card" data-store="Tractor Supply">
+    <h2>3. Tractor Supply <span class="count"></span></h2>
+    <ul>
+      <li><input type="checkbox" id="tsc-1"><label for="tsc-1">Buckets (5 gal pail)<span class="unsure">not sure</span></label><a class="link" href="https://www.tractorsupply.com/tsc/product/tractor-supply-co-pail-5-gal-2224579" target="_blank" rel="noopener">View</a></li>
+    </ul>
+  </section>
+
+  <section class="card" data-store="Walmart">
+    <h2>4. Walmart <span class="count"></span></h2>
+    <ul>
+      <li><input type="checkbox" id="wm-1"><label for="wm-1">WonderStone 2-in-1 baby gym playmat, 0-12 mo ($19.99 Forest variant; color listing unclear)</label><a class="link" href="https://www.walmart.com/ip/WonderStone-2-1-Baby-Gym-Playmat-Tummy-Time-Water-Mat-5-Infant-Sensory-Baby-Toys-Play-Piano-Boys-Girls-Newborn-Baby-Gift-0-12-Month-Blue/9679850334" target="_blank" rel="noopener">View</a></li>
+      <li><input type="checkbox" id="wm-2"><label for="wm-2">AOLIKOKO all-in-one makeup kit, pink, 30 pc ($15.99 Black Friday deal)</label><a class="link" href="https://www.walmart.com/ip/seort/1411316512?selectedSellerId=101250314" target="_blank" rel="noopener">View</a></li>
+      <li><input type="checkbox" id="wm-3"><label for="wm-3">PJs</label></li>
+      <li><input type="checkbox" id="wm-4"><label for="wm-4">Phones<span class="unsure">not sure</span></label></li>
+      <li><input type="checkbox" id="wm-5"><label for="wm-5">Canon PIXMA TS3722 wireless all-in-one printer, white ($29.00)</label><a class="link" href="https://www.walmart.com/ip/seort/5126097483" target="_blank" rel="noopener">View</a></li>
+          </ul>
+  </section>
+
+  <section class="card" data-store="Lees">
+    <h2>5. Lees <span class="count"></span></h2>
+    <ul>
+      <li class="empty">No items listed yet</li>
+    </ul>
+  </section>
+
+  <section class="card" data-store="Amazon">
+    <h2>6. Amazon <span class="count"></span></h2>
+    <ul>
+      <li><input type="checkbox" id="amz-1"><label for="amz-1">Pots and pans (Chef Power Rock stone, black)</label><a class="link" href="https://www.amazon.com/Chef-Power-Rock-Stone-Black/dp/B0DJKT3PMZ" target="_blank" rel="noopener">View</a></li>
+      <li><input type="checkbox" id="amz-2"><label for="amz-2">Knife set (Farberware triple-riveted 15-piece)</label><a class="link" href="https://www.amazon.com/Farberware-Triple-Riveted-Knife-15-Piece/dp/B098YPVMSK" target="_blank" rel="noopener">View</a></li>
+    </ul>
+  </section>
+
+  <section class="card" data-store="Sam's Club">
+    <h2>7. Sam's Club <span class="count"></span></h2>
+    <ul>
+      <li><input type="checkbox" id="sams-1"><label for="sams-1">Ninja Professional Plus kitchen system (blender and 8-cup food processor)</label><a class="link" href="https://www.samsclub.com/ip/Ninja-Professional-Plus-Kitchen-System-Blender-and-8-Cup-Food-Processor-with-Auto-iQ/13895157625" target="_blank" rel="noopener">View</a></li>
+    </ul>
+  </section>
+
+  <section class="card" data-store="Harbor Freight">
+    <h2>8. Harbor Freight <span class="count"></span></h2>
+    <ul>
+      <li><input type="checkbox" id="hf-1"><label for="hf-1">Metal cart casters</label></li>
+      <li><input type="checkbox" id="hf-2"><label for="hf-2">Drill Master 2.4 Amp trim router (Item 62659; $24.99, thru 11/30/26)</label><a class="link" href="https://go.harborfreight.com/coupons/2026/11/184886-62659/" target="_blank" rel="noopener">View</a></li>
+      <li><input type="checkbox" id="hf-3"><label for="hf-3">Tool set, 19.99, Pittsburgh (60 pc, Item 58624; check price)</label><a class="link" href="https://www.harborfreight.com/tool-set-60-piece-58624.html" target="_blank" rel="noopener">View</a></li>
+      <li><input type="checkbox" id="hf-4"><label for="hf-4">Screwdriver set, 34 pc Multibit Precision, Pittsburgh (Item 93916; $5.99, Inside Track Club, thru 12/3/26)</label><a class="link" href="https://go.harborfreight.com/coupons/2026/10/184732-93916/" target="_blank" rel="noopener">View</a></li>
+    </ul>
+  </section>
+
+  <section class="card" data-store="Other">
+    <h2>9. Other <span class="count"></span></h2>
+    <ul>
+      <li><input type="checkbox" id="oth-1"><label for="oth-1">NanoKVM (version to confirm)</label><a class="link" href="https://github.com/sipeed/NanoKVM" target="_blank" rel="noopener">View</a></li>
+      <li><input type="checkbox" id="oth-2"><label for="oth-2">Mom</label></li>
+      <li><input type="checkbox" id="oth-3"><label for="oth-3">Sarah</label></li>
+    </ul>
+  </section>
+
+  <section class="card added" data-store="Maverick Gas Station">
+    <h2>10. Maverick Gas Station <span class="count"></span></h2>
+    <ul>
+      <li class="empty">Every Friday: freebie (confirm what it is)</li>
+    </ul>
+  </section>
+
+  <div class="tools">
+    <span class="legend"><span class="unsure">not sure</span> = Brian marked this one with ??</span>
+    <button id="reset" type="button">Clear all checks</button>
+  </div>
+</main>
+
+<script>
+  (function () {
+    var KEY = "shopping-list-checks";
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('input[type=checkbox]'));
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { saved = {}; }
+
+    function save() {
+      var state = {};
+      boxes.forEach(function (b) { state[b.id] = b.checked; });
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function refresh() {
+      document.querySelectorAll('section[data-store]').forEach(function (sec) {
+        var cbs = sec.querySelectorAll('input[type=checkbox]');
+        var done = 0;
+        cbs.forEach(function (c) {
+          if (c.checked) done++;
+          c.closest('li').classList.toggle('done', c.checked);
+        });
+        var count = sec.querySelector('.count');
+        count.textContent = cbs.length ? done + " / " + cbs.length : "";
+      });
+    }
+
+    boxes.forEach(function (b) {
+      if (saved[b.id]) b.checked = true;
+      b.addEventListener('change', function () { save(); refresh(); });
+    });
+
+    document.getElementById('reset').addEventListener('click', function () {
+      boxes.forEach(function (b) { b.checked = false; });
+      save();
+      refresh();
+    });
+
+    refresh();
+  })();
+</script>
+</body>
+</html>
